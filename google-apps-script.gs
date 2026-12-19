@@ -1,13 +1,9 @@
 function doPost(e) {
   const p = e.parameter;
-  const allowed = {
-    feeling: ['Спокойствие','Погружение','Грусть','Скуку','Раздражение','Ничего особенного','Другое'],
-    interest: ['1 — совсем нет','2','3','4','5 — очень'],
-    return: ['Да','Возможно','Нет']
-  };
   const reply = ok => ContentService.createTextOutput(JSON.stringify({ok})).setMimeType(ContentService.MimeType.JSON);
-  if (!Object.keys(allowed).every(k => allowed[k].includes(p[k]))) return reply(false);
-  if (['missing','dislike'].some(k => (p[k] || '').length > 2000)) return reply(false);
+  if (!['Да','Возможно','Нет'].includes(p.return)) return reply(false);
+  if (['feeling','interest'].some(k => !(p[k] || '').trim())) return reply(false);
+  if (['feeling','interest','missing','dislike'].some(k => (p[k] || '').length > 2000)) return reply(false);
   const safe = v => "'" + String(v || '');
   const lock = LockService.getScriptLock();
   try {
