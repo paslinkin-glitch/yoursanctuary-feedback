@@ -1,1 +1,1 @@
-window.SURVEY_ENDPOINT = ''; // HTTPS endpoint returning JSON {ok:true} after saving
+window.SURVEY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwbzV3a5YsrvBfzt76OKZxJf5rkLnErkWLRA-onPRon9mDTjibA64kGaIQjKkCEFVdm/exec';
